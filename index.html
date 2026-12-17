@@ -496,6 +496,13 @@
             font-weight: 600;
         }
 
+        .authors-with-advisor {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-1) var(--space-2);
+        }
+
         .venue {
             display: flex;
             flex-wrap: wrap;
@@ -524,6 +531,11 @@
         .pub-pill-accent {
             background: #f5efd8;
             color: var(--gold-text);
+        }
+
+        .pub-pill-advisor {
+            background: var(--surface);
+            color: var(--muted);
         }
 
         .pub-pill-separator {
@@ -864,6 +876,10 @@
                                 <div class="news-year">2026</div>
                                 <div class="news-entries">
                                     <div class="news-item">
+                                        <p><em>String Atlas: Breaking the One-Tokenizer Assumption in Language Modeling</em> was accepted to the ICLR 2027 main track!</p>
+                                        <time datetime="2026-12-17">Dec 17</time>
+                                    </div>
+                                    <div class="news-item">
                                         <p><em>Language Models Detokenize, But Only for Themselves</em> was selected for an <strong>oral presentation</strong> at AACL-IJCNLP 2026!</p>
                                         <time datetime="2026-10-22">Oct 22</time>
                                     </div>
@@ -895,6 +911,23 @@
 
                             <article class="publication">
                                 <h3>
+                                    <a href="https://openreview.net/forum?id=Fmz7UBEMzG" target="_blank" rel="noreferrer">
+                                        String Atlas: Breaking the One-Tokenizer Assumption in Language Modeling
+                                    </a>
+                                </h3>
+                                <p class="authors authors-with-advisor">
+                                    <strong>Qingyun Li</strong>
+                                    <span class="pub-pill pub-pill-advisor">advised by Luke Zettlemoyer</span>
+                                </p>
+                                <p class="venue">
+                                    <span>International Conference on Learning Representations (ICLR) 2027</span>
+                                    <span class="pub-pill">Main track</span>
+                                    <span class="pub-pill pub-pill-accent">New</span>
+                                </p>
+                            </article>
+
+                            <article class="publication">
+                                <h3>
                                     <a href="https://openreview.net/forum?id=Ym8pFbqtzJ#discussion" target="_blank" rel="noreferrer">
                                         Faster Shellsort with Reinforcement Learning
                                     </a>
@@ -903,7 +936,6 @@
                                 <p class="venue">
                                     <span>Conference on Neural Information Processing Systems (NeurIPS) 2026</span>
                                     <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster</span>
-                                    <span class="pub-pill pub-pill-accent">New</span>
                                 </p>
                             </article>
 
@@ -1070,6 +1102,23 @@
                                 <div class="age-stack">
                                     <article class="publication">
                                         <h3>
+                                            <a href="https://openreview.net/forum?id=Fmz7UBEMzG" target="_blank" rel="noreferrer">
+                                                String Atlas: Breaking the One-Tokenizer Assumption in Language Modeling
+                                            </a>
+                                        </h3>
+                                        <p class="authors authors-with-advisor">
+                                            <strong>Qingyun Li</strong>
+                                            <span class="pub-pill pub-pill-advisor">advised by Luke Zettlemoyer</span>
+                                        </p>
+                                        <p class="venue">
+                                            <span>International Conference on Learning Representations (ICLR) 2027</span>
+                                            <span class="pub-pill">Main track</span>
+                                            <span class="pub-pill pub-pill-accent">New</span>
+                                        </p>
+                                    </article>
+
+                                    <article class="publication">
+                                        <h3>
                                             <a href="https://openreview.net/forum?id=Ym8pFbqtzJ#discussion" target="_blank" rel="noreferrer">
                                                 Faster Shellsort with Reinforcement Learning
                                             </a>
@@ -1078,7 +1127,6 @@
                                         <p class="venue">
                                             <span>Conference on Neural Information Processing Systems (NeurIPS) 2026</span>
                                             <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster</span>
-                                            <span class="pub-pill pub-pill-accent">New</span>
                                         </p>
                                     </article>
                                 </div>
