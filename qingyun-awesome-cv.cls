@@ -758,19 +758,19 @@
   \end{center}
 }
 % Define an entry of cv information
-% Usage: \cventry{<position>}{<title>}{<location>}{<date>}{<description>}
-\newcommand*{\cventry}[5]{%
+% Usage: \cventry[<right column width>]{<position>}{<title>}{<location>}{<date>}{<description>}
+\newcommand*{\cventry}[6][4.5cm]{%
   \vspace{0.7mm}
   \setlength\tabcolsep{0pt}
   \setlength{\extrarowheight}{0pt}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
-    \ifempty{#2#3}
-      {\entrypositionstyle{#1} & \entrydatestyle{#4} \\}
-      {\entrytitlestyle{#2} & \entrylocationstyle{#3} \\
-      \entrypositionstyle{#1} & \entrydatestyle{#4} \\}
-    \ifstrempty{#5}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - #1} R{#1}}
+    \ifempty{#3#4}
+      {\entrypositionstyle{#2} & \entrydatestyle{#5} \\}
+      {\entrytitlestyle{#3} & \entrylocationstyle{#4} \\
+      \entrypositionstyle{#2} & \entrydatestyle{#5} \\}
+    \ifstrempty{#6}
       {}
-      {\multicolumn{2}{L{\textwidth}}{\descriptionstyle{#5}} \\}
+      {\multicolumn{2}{L{\textwidth}}{\descriptionstyle{#6}} \\}
   \end{tabular*}%
 }
 
