@@ -514,6 +514,114 @@
             margin-bottom: 0;
         }
 
+        /* Expandable publication cards (enabled by JS when a card has an abstract). */
+        .publication.is-expandable {
+            cursor: pointer;
+            gap: 0;
+            transition: border-color 0.15s ease;
+        }
+
+        /* Margins instead of grid gap, so a collapsed abstract adds no height. */
+        .publication.is-expandable > * + * {
+            margin-top: 8px;
+        }
+
+        .publication.is-expandable > .pub-abstract {
+            margin-top: 0;
+        }
+
+        .pub-toggle {
+            align-items: center;
+            appearance: none;
+            background: none;
+            border: 0;
+            color: var(--faint);
+            cursor: pointer;
+            display: inline-flex;
+            font: inherit;
+            font-size: 0.8rem;
+            gap: 4px;
+            line-height: inherit;
+            margin-left: auto;
+            padding: 0;
+            transition: color 0.15s ease;
+        }
+
+        .pub-toggle svg {
+            height: 10px;
+            transition: transform 0.2s ease;
+            width: 10px;
+        }
+
+        .pub-toggle:focus-visible {
+            border-radius: 2px;
+            outline: 2px solid var(--purple);
+            outline-offset: 3px;
+        }
+
+        .pub-abstract {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition:
+                grid-template-rows 0.22s ease,
+                visibility 0s linear 0.22s;
+        }
+
+        .publication.is-expandable .pub-abstract {
+            visibility: hidden;
+        }
+
+        .pub-abstract-inner {
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .pub-abstract p {
+            border-top: 1px solid rgba(216, 209, 196, 0.88);
+            color: var(--muted);
+            font-size: 0.93rem;
+            line-height: 1.6;
+            margin: 12px 0 0;
+            padding-top: 12px;
+        }
+
+        /* Without JS, abstracts are simply shown. */
+        .publication:not(.is-expandable) .pub-abstract,
+        .publication.is-expanded .pub-abstract {
+            grid-template-rows: 1fr;
+            transition:
+                grid-template-rows 0.22s ease,
+                visibility 0s linear 0s;
+            visibility: visible;
+        }
+
+        .publication.is-expanded .pub-toggle {
+            color: var(--muted);
+        }
+
+        .publication.is-expanded .pub-toggle svg {
+            transform: rotate(180deg);
+        }
+
+        @media (hover: hover) {
+            .publication.is-expandable:hover {
+                border-color: #c9bfae;
+            }
+
+            .publication.is-expandable:hover .pub-toggle {
+                color: var(--purple);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .publication.is-expandable,
+            .pub-abstract,
+            .pub-toggle,
+            .pub-toggle svg {
+                transition: none;
+            }
+        }
+
         .pub-pill {
             display: inline-flex;
             align-items: center;
@@ -861,7 +969,7 @@
                                 <div class="interest-row" aria-label="Research interests">
                                     <span class="interest">Language Models</span>
                                     <span class="interest">Tokenization</span>
-                                    <span class="interest">Novel architectures</span>
+                                    <span class="interest">Novel Architectures</span>
                                     <span class="interest">Reinforcement Learning</span>
                                     <span class="interest">Computer Vision</span>
                                 </div>
@@ -921,9 +1029,14 @@
                                 </p>
                                 <p class="venue">
                                     <span>International Conference on Learning Representations (ICLR) 2027</span>
-                                    <span class="pub-pill">Main track</span>
+                                    <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster</span>
                                     <span class="pub-pill pub-pill-accent">New</span>
                                 </p>
+                                <div class="pub-abstract">
+                                    <div class="pub-abstract-inner">
+                                        <p>Language models are typically trained with a single canonical tokenizer determined at pretraining time, which makes them costly to adapt to cases where a different segmentation would better fit a domain, language, or task. Existing tokenizer-transfer methods work around this post-hoc, but most require expensive continued training or degrade model quality. We propose <strong>String Atlas</strong>, a simple architectural change that lets one language model <em>natively support multiple tokenizers from pretraining</em>, so that we can switch between them seamlessly at inference time. Rather than training separate embedding tables for each tokenizer, we combine embedding rows for tokens that represent the same underlying byte string. This allows different tokenizers to share representations and pool supervision whenever their vocabularies overlap. Across diverse domains, vocabulary sizes, tokenization algorithms, and languages, we find that String Atlas allows a language model to support several tokenizer interfaces simultaneously, nearly matching the performance of independently trained specialists while <em>maintaining the training and inference costs of a single model</em>. Together, these results break the one-tokenizer assumption that binds a model to its vocabulary and reframe tokenizers as interchangeable views over a single shared lexicon.</p>
+                                    </div>
+                                </div>
                             </article>
 
                             <article class="publication">
@@ -937,6 +1050,11 @@
                                     <span>Conference on Neural Information Processing Systems (NeurIPS) 2026</span>
                                     <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster</span>
                                 </p>
+                                <div class="pub-abstract">
+                                    <div class="pub-abstract-inner">
+                                        <p>Shellsort sorts an array through a sequence of insertion-sort passes, where each pass operates on elements separated by a chosen gap and the gaps decrease toward 1. The choice of gaps largely determines its cost, yet classical sequences such as Ciura, Sedgewick, and Tokuda are fixed regardless of the input structure. We investigate whether the gaps should instead adapt to where disorder lies in the array. Because each gap acts at a different length scale, we represent the distribution of disorder using a disorder spectrum (the inversion rate measured at logarithmic strides). We then formulate gap selection as a Markov decision process in which a small policy observes the current disorder spectrum and selects the next gap, repeating this process on the updated array after each pass. Notably, on a mixture of seven diverse input families, this adaptive policy reduces comparison counts by 13–16% relative to Sedgewick across array sizes from N=256 through N=16384. Furthermore, we find that the resulting schedules closely mirror the input's disorder profile. Workloads with disorder concentrated at small scales lead to short, fine-grained sequences, and those with broad-scale disorder produce larger, denser gaps. Conditioning on the initial disorder spectrum is already enough to capture the bulk of the improvement, but sequential adaptation is necessary to achieve the final margin. For stable target distributions, the policy can also be used offline to discover a fixed schedule specialized to the workload, which can then be hardcoded to eliminate neural inference and spectrum computation at runtime.</p>
+                                    </div>
+                                </div>
                             </article>
 
                             <article class="publication">
@@ -950,6 +1068,11 @@
                                     <span>AACL-IJCNLP 2026</span>
                                     <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Oral</span>
                                 </p>
+                                <div class="pub-abstract">
+                                    <div class="pub-abstract-inner">
+                                        <p>Language models often appear to become insensitive to how text is tokenized. Models trained with different tokenizers can reach similar language-modeling loss, and prior work shows that they recover word-level information from the raw subword segmentations (a phenomenon referred to as “detokenization”). This raises a natural question: once that information has been recovered, do the resulting hidden states become independent of the tokenizer that produced them? We study this using <em>tokenizer twins</em>, pairs of models matched in architecture, training data, and random seed but trained with different tokenizers. We learn small translators between their hidden states at positions where the two tokenizers agree, and then test the same mapping where their tokenization paths differ. Transfer works well at agreement positions, adding less than one nat of loss, but breaks sharply at disagreement positions, where the loss increases by more than seven nats. This gap appears from the first hidden layer and persists through the network. At the same time, word-identity probes can still recover much of the underlying content from these representations. In other words, language models can abstract beyond their individual subword tokens while still carrying a lasting imprint of how the text was tokenized.</p>
+                                    </div>
+                                </div>
                             </article>
 
                             <article class="publication">
@@ -963,6 +1086,11 @@
                                     <span>Conference on Language Modeling (COLM) 2026</span>
                                     <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster (Top 2%)</span>
                                 </p>
+                                <div class="pub-abstract">
+                                    <div class="pub-abstract-inner">
+                                        <p>Adaptive decoding methods that predict per-token sampling parameters have reported substantial gains over fixed decoding strategies. But what drives these gains: genuine token-level control, or simply a better average configuration? We develop an inverse-temperature decomposition that cleanly separates two mechanisms: shifting the global operating point and performing residual token-level adaptation. The theory shows that teacher-forced log-probability is strictly concave in inverse temperature, so any token-level variance incurs a quadratic curvature penalty that must be overcome by precise gradient alignment. Testing this framework on representative learned and heuristic controllers across three model families and four benchmarks spanning reasoning and knowledge tasks reveals a striking pattern: a fixed operating point (obtained by simply averaging the learned controller's own predictions) matches or exceeds the learned controller (AutoDeco) in the large majority of evaluated settings. Mechanistic diagnostics confirm the theory: residual temperature variation exhibits near-chance gradient alignment and low Cauchy–Schwarz efficiency, with curvature penalties dominating on the uncertain tokens where adaptive control would matter most. A complementary analysis suggests similar structural limits for adaptive top-p. These findings trace to the limits of low-dimensional sampling control rather than to any one controller. The decomposition toolkit and MeanShift baseline we introduce give the field a sharper test of genuine token-level adaptation.</p>
+                                    </div>
+                                </div>
                             </article>
 
                             <article class="publication">
@@ -973,6 +1101,11 @@
                                 </h3>
                                 <p class="authors"><strong>Qingyun Li</strong>, Ruoyun Li, Yunqi Li</p>
                                 <p class="venue"><span>IEEE International Conference on Consumer Electronics (ICCE) 2025</span><span class="pub-pill">Oral</span></p>
+                                <div class="pub-abstract">
+                                    <div class="pub-abstract-inner">
+                                        <p>Digital photography has become ubiquitous in daily life, driven by the widespread use of smartphones. However, capturing the desired moment remains a challenge, particularly in scenarios involving rapid or fleeting motion. To address this, the previous approach introduced a method that enables cameras to autonomously plan and capture optimal moments with minimal user interaction. The approach utilizes voice or text input to describe the user's intended photographic outcome, continuously evaluating the similarity between the provided description and the live preview image in a shared vector space. The preview image with the highest similarity score is automatically selected and captured as the optimal shot. Despite the effectiveness of this method, accuracy may be affected by various distracting factors in the scene. In this paper, we propose an enhanced algorithm that significantly improves accuracy by incorporating a dynamic sliding window to compare a continuous sequence of frames against the textual description, rather than individual frames. Experimental results demonstrate that the enhanced approach provides more robust accuracy, particularly in challenging scenes with various distractions.</p>
+                                    </div>
+                                </div>
                             </article>
 
                             <article class="publication">
@@ -983,6 +1116,11 @@
                                 </h3>
                                 <p class="authors">Zhiyun Li, Ruoyun Li, <strong>Qingyun Li</strong></p>
                                 <p class="venue">IEEE International Conference on Consumer Electronics (ICCE) 2024</p>
+                                <div class="pub-abstract">
+                                    <div class="pub-abstract-inner">
+                                        <p>The conventional practice of photography demands a considerable degree of patience and attentiveness, often requiring swift action to seize the perfect moment. In response to these challenges, our approach enables cameras to autonomously plan and capture the desired moments, significantly reducing the need for human intervention. The proposed technique utilizes voice or text descriptions to convey the user’s desired photographic outcome. These descriptions are transformed into encoded vectors, which serve as the foundation for the camera’s decision-making process. The camera continuously evaluates the similarity between the provided description and the ongoing preview image sequence, thereby facilitating the anticipation of the ideal photographic moment. Once the desired moment aligns with the description and occurs within the preview sequence, our system automatically captures the optimal shot with minimal human interaction.</p>
+                                    </div>
+                                </div>
                             </article>
                         </section>
 
@@ -1112,9 +1250,14 @@
                                         </p>
                                         <p class="venue">
                                             <span>International Conference on Learning Representations (ICLR) 2027</span>
-                                            <span class="pub-pill">Main track</span>
+                                            <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster</span>
                                             <span class="pub-pill pub-pill-accent">New</span>
                                         </p>
+                                        <div class="pub-abstract">
+                                            <div class="pub-abstract-inner">
+                                                <p>Language models are typically trained with a single canonical tokenizer determined at pretraining time, which makes them costly to adapt to cases where a different segmentation would better fit a domain, language, or task. Existing tokenizer-transfer methods work around this post-hoc, but most require expensive continued training or degrade model quality. We propose <strong>String Atlas</strong>, a simple architectural change that lets one language model <em>natively support multiple tokenizers from pretraining</em>, so that we can switch between them seamlessly at inference time. Rather than training separate embedding tables for each tokenizer, we combine embedding rows for tokens that represent the same underlying byte string. This allows different tokenizers to share representations and pool supervision whenever their vocabularies overlap. Across diverse domains, vocabulary sizes, tokenization algorithms, and languages, we find that String Atlas allows a language model to support several tokenizer interfaces simultaneously, nearly matching the performance of independently trained specialists while <em>maintaining the training and inference costs of a single model</em>. Together, these results break the one-tokenizer assumption that binds a model to its vocabulary and reframe tokenizers as interchangeable views over a single shared lexicon.</p>
+                                            </div>
+                                        </div>
                                     </article>
 
                                     <article class="publication">
@@ -1128,6 +1271,11 @@
                                             <span>Conference on Neural Information Processing Systems (NeurIPS) 2026</span>
                                             <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster</span>
                                         </p>
+                                        <div class="pub-abstract">
+                                            <div class="pub-abstract-inner">
+                                                <p>Shellsort sorts an array through a sequence of insertion-sort passes, where each pass operates on elements separated by a chosen gap and the gaps decrease toward 1. The choice of gaps largely determines its cost, yet classical sequences such as Ciura, Sedgewick, and Tokuda are fixed regardless of the input structure. We investigate whether the gaps should instead adapt to where disorder lies in the array. Because each gap acts at a different length scale, we represent the distribution of disorder using a disorder spectrum (the inversion rate measured at logarithmic strides). We then formulate gap selection as a Markov decision process in which a small policy observes the current disorder spectrum and selects the next gap, repeating this process on the updated array after each pass. Notably, on a mixture of seven diverse input families, this adaptive policy reduces comparison counts by 13–16% relative to Sedgewick across array sizes from N=256 through N=16384. Furthermore, we find that the resulting schedules closely mirror the input's disorder profile. Workloads with disorder concentrated at small scales lead to short, fine-grained sequences, and those with broad-scale disorder produce larger, denser gaps. Conditioning on the initial disorder spectrum is already enough to capture the bulk of the improvement, but sequential adaptation is necessary to achieve the final margin. For stable target distributions, the policy can also be used offline to discover a fixed schedule specialized to the workload, which can then be hardcoded to eliminate neural inference and spectrum computation at runtime.</p>
+                                            </div>
+                                        </div>
                                     </article>
                                 </div>
                             </section>
@@ -1148,6 +1296,11 @@
                                             <span>AACL-IJCNLP 2026</span>
                                             <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Oral</span>
                                         </p>
+                                        <div class="pub-abstract">
+                                            <div class="pub-abstract-inner">
+                                                <p>Language models often appear to become insensitive to how text is tokenized. Models trained with different tokenizers can reach similar language-modeling loss, and prior work shows that they recover word-level information from the raw subword segmentations (a phenomenon referred to as “detokenization”). This raises a natural question: once that information has been recovered, do the resulting hidden states become independent of the tokenizer that produced them? We study this using <em>tokenizer twins</em>, pairs of models matched in architecture, training data, and random seed but trained with different tokenizers. We learn small translators between their hidden states at positions where the two tokenizers agree, and then test the same mapping where their tokenization paths differ. Transfer works well at agreement positions, adding less than one nat of loss, but breaks sharply at disagreement positions, where the loss increases by more than seven nats. This gap appears from the first hidden layer and persists through the network. At the same time, word-identity probes can still recover much of the underlying content from these representations. In other words, language models can abstract beyond their individual subword tokens while still carrying a lasting imprint of how the text was tokenized.</p>
+                                            </div>
+                                        </div>
                                     </article>
 
                                     <article class="publication">
@@ -1161,6 +1314,11 @@
                                             <span>Conference on Language Modeling (COLM) 2026</span>
                                             <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster (Top 2%)</span>
                                         </p>
+                                        <div class="pub-abstract">
+                                            <div class="pub-abstract-inner">
+                                                <p>Adaptive decoding methods that predict per-token sampling parameters have reported substantial gains over fixed decoding strategies. But what drives these gains: genuine token-level control, or simply a better average configuration? We develop an inverse-temperature decomposition that cleanly separates two mechanisms: shifting the global operating point and performing residual token-level adaptation. The theory shows that teacher-forced log-probability is strictly concave in inverse temperature, so any token-level variance incurs a quadratic curvature penalty that must be overcome by precise gradient alignment. Testing this framework on representative learned and heuristic controllers across three model families and four benchmarks spanning reasoning and knowledge tasks reveals a striking pattern: a fixed operating point (obtained by simply averaging the learned controller's own predictions) matches or exceeds the learned controller (AutoDeco) in the large majority of evaluated settings. Mechanistic diagnostics confirm the theory: residual temperature variation exhibits near-chance gradient alignment and low Cauchy–Schwarz efficiency, with curvature penalties dominating on the uncertain tokens where adaptive control would matter most. A complementary analysis suggests similar structural limits for adaptive top-p. These findings trace to the limits of low-dimensional sampling control rather than to any one controller. The decomposition toolkit and MeanShift baseline we introduce give the field a sharper test of genuine token-level adaptation.</p>
+                                            </div>
+                                        </div>
                                     </article>
 
                                     <div class="timeline">
@@ -1188,6 +1346,11 @@
                                         </h3>
                                         <p class="authors"><strong>Qingyun Li</strong>, Ruoyun Li, Yunqi Li</p>
                                         <p class="venue"><span>IEEE International Conference on Consumer Electronics (ICCE) 2025</span><span class="pub-pill">Oral</span></p>
+                                        <div class="pub-abstract">
+                                            <div class="pub-abstract-inner">
+                                                <p>Digital photography has become ubiquitous in daily life, driven by the widespread use of smartphones. However, capturing the desired moment remains a challenge, particularly in scenarios involving rapid or fleeting motion. To address this, the previous approach introduced a method that enables cameras to autonomously plan and capture optimal moments with minimal user interaction. The approach utilizes voice or text input to describe the user's intended photographic outcome, continuously evaluating the similarity between the provided description and the live preview image in a shared vector space. The preview image with the highest similarity score is automatically selected and captured as the optimal shot. Despite the effectiveness of this method, accuracy may be affected by various distracting factors in the scene. In this paper, we propose an enhanced algorithm that significantly improves accuracy by incorporating a dynamic sliding window to compare a continuous sequence of frames against the textual description, rather than individual frames. Experimental results demonstrate that the enhanced approach provides more robust accuracy, particularly in challenging scenes with various distractions.</p>
+                                            </div>
+                                        </div>
                                     </article>
 
                                     <div class="timeline">
@@ -1238,6 +1401,11 @@
                                     </h3>
                                     <p class="authors">Zhiyun Li, Ruoyun Li, <strong>Qingyun Li</strong></p>
                                     <p class="venue">IEEE International Conference on Consumer Electronics (ICCE) 2024</p>
+                                    <div class="pub-abstract">
+                                        <div class="pub-abstract-inner">
+                                            <p>The conventional practice of photography demands a considerable degree of patience and attentiveness, often requiring swift action to seize the perfect moment. In response to these challenges, our approach enables cameras to autonomously plan and capture the desired moments, significantly reducing the need for human intervention. The proposed technique utilizes voice or text descriptions to convey the user’s desired photographic outcome. These descriptions are transformed into encoded vectors, which serve as the foundation for the camera’s decision-making process. The camera continuously evaluates the similarity between the provided description and the ongoing preview image sequence, thereby facilitating the anticipation of the ideal photographic moment. Once the desired moment aligns with the description and occurs within the preview sequence, our system automatically captures the optimal shot with minimal human interaction.</p>
+                                        </div>
+                                    </div>
                                 </article>
                             </section>
 
@@ -1309,7 +1477,7 @@
             "Spiraling",
             "Calculating logprobs",
             "Backpropagating",
-            "Stuck at a local minima",
+            "Stuck at a local minimum",
             "Sweeping hyperparameters",
             "Switching to Unigram",
             "Having an existential crisis",
@@ -1362,6 +1530,46 @@
                 }
             });
         }
+
+        // Publication cards with an abstract expand and collapse on click.
+        document.querySelectorAll(".publication").forEach((card, index) => {
+            const abstract = card.querySelector(".pub-abstract");
+            const venue = card.querySelector(".venue");
+
+            if (!abstract || !venue) {
+                return;
+            }
+
+            abstract.id = abstract.id || `pub-abstract-${index + 1}`;
+
+            const toggle = document.createElement("button");
+            toggle.type = "button";
+            toggle.className = "pub-toggle";
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.setAttribute("aria-controls", abstract.id);
+            toggle.innerHTML = 'Abstract<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            venue.appendChild(toggle);
+            card.classList.add("is-expandable");
+
+            const setExpanded = (expanded) => {
+                card.classList.toggle("is-expanded", expanded);
+                toggle.setAttribute("aria-expanded", String(expanded));
+            };
+
+            toggle.addEventListener("click", (event) => {
+                event.stopPropagation();
+                setExpanded(!card.classList.contains("is-expanded"));
+            });
+
+            card.addEventListener("click", (event) => {
+                // Let links work, and don't toggle when someone is selecting text.
+                if (event.target.closest("a") || String(window.getSelection()).trim()) {
+                    return;
+                }
+
+                setExpanded(!card.classList.contains("is-expanded"));
+            });
+        });
 
         if (showViewSwitch && viewButtons.length && viewPanels.length) {
             let activeView = "section";

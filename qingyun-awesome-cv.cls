@@ -757,6 +757,9 @@
 }{%
   \end{center}
 }
+% Extra space between the rows of a \cventry; 0pt by default.
+\newlength{\acvEntryRowSkip}
+\setlength{\acvEntryRowSkip}{0pt}
 % Define an entry of cv information
 % Usage: \cventry[<right column width>]{<position>}{<title>}{<location>}{<date>}{<description>}
 \newcommand*{\cventry}[6][4.5cm]{%
@@ -765,9 +768,9 @@
   \setlength{\extrarowheight}{0pt}
   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - #1} R{#1}}
     \ifempty{#3#4}
-      {\entrypositionstyle{#2} & \entrydatestyle{#5} \\}
-      {\entrytitlestyle{#3} & \entrylocationstyle{#4} \\
-      \entrypositionstyle{#2} & \entrydatestyle{#5} \\}
+      {\entrypositionstyle{#2} & \entrydatestyle{#5} \\[\acvEntryRowSkip]}
+      {\entrytitlestyle{#3} & \entrylocationstyle{#4} \\[\acvEntryRowSkip]
+      \entrypositionstyle{#2} & \entrydatestyle{#5} \\[\acvEntryRowSkip]}
     \ifstrempty{#6}
       {}
       {\multicolumn{2}{L{\textwidth}}{\descriptionstyle{#6}} \\}

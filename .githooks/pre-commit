@@ -6,17 +6,60 @@ repo_root=$(git rev-parse --show-toplevel)
 cd "$repo_root"
 
 current_month_year=$(LC_ALL=C date "+%B %Y")
+cv_sources="cv.tex cv qingyun-awesome-cv.cls"
 
-if grep -Fq "Last updated $current_month_year." index.html; then
+page_current=true
+cv_current=true
+grep -Fq "Last updated $current_month_year." index.html || page_current=false
+grep -Fq "{$current_month_year}" cv.tex || cv_current=false
+
+# Rebuild the PDF when the CV month changes or CV sources are being committed.
+rebuild_cv=false
+if [ "$cv_current" = false ] || ! git diff --cached --quiet -- $cv_sources; then
+    rebuild_cv=true
+fi
+
+if [ "$page_current" = true ] && [ "$rebuild_cv" = false ]; then
     exit 0
 fi
 
-if ! git diff --quiet -- index.html; then
-    echo "The footer date needs updating, but index.html has unstaged changes." >&2
-    echo "Stage or stash those changes, then commit again." >&2
-    exit 1
+# Refuse to touch files whose unstaged edits would get swept into the commit.
+check_clean() {
+    if ! git diff --quiet -- "$@"; then
+        echo "The pre-commit hook needs to update $*, but there are unstaged changes there." >&2
+        echo "Stage or stash those changes, then commit again." >&2
+        exit 1
+    fi
+}
+
+if [ "$page_current" = false ]; then
+    check_clean index.html
+fi
+if [ "$rebuild_cv" = true ]; then
+    check_clean $cv_sources
 fi
 
-./scripts/update-last-updated.sh
-git add -- index.html
+if [ "$page_current" = false ] || [ "$cv_current" = false ]; then
+    ./scripts/update-last-updated.sh
+    git add -- index.html cv.tex
+fi
 
+if [ "$rebuild_cv" = true ]; then
+    if ! command -v latexmk >/dev/null 2>&1; then
+        echo "Warning: latexmk not found, so cv.pdf was not rebuilt." >&2
+        exit 0
+    fi
+
+    build_dir=$(mktemp -d)
+    trap 'rm -rf "$build_dir"' EXIT
+
+    echo "Rebuilding cv.pdf..." >&2
+    if ! latexmk -quiet -outdir="$build_dir" cv.tex >"$build_dir/hook.log" 2>&1; then
+        cat "$build_dir/hook.log" >&2
+        echo "cv.pdf failed to build; fix the CV or commit with --no-verify." >&2
+        exit 1
+    fi
+
+    cp "$build_dir/cv.pdf" cv.pdf
+    git add -- cv.pdf
+fi
