@@ -662,6 +662,22 @@
             }
         }
 
+        /* Phones show the short venue name in italics. */
+        .venue-short {
+            display: none;
+            font-style: italic;
+        }
+
+        @media (max-width: 560px) {
+            .venue-full {
+                display: none;
+            }
+
+            .venue-short {
+                display: inline;
+            }
+        }
+
         .pub-pill {
             display: inline-flex;
             align-items: center;
@@ -1067,7 +1083,7 @@
                                     <span class="pub-pill pub-pill-advisor">advised by Luke Zettlemoyer</span>
                                 </p>
                                 <p class="venue">
-                                    <span>International Conference on Learning Representations (ICLR) 2027</span>
+                                    <span class="venue-name"><span class="venue-full">International Conference on Learning Representations (ICLR) 2027</span><span class="venue-short">ICLR 2027</span></span>
                                     <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster</span>
                                     <span class="pub-pill pub-pill-accent">New</span>
                                 </p>
@@ -1082,7 +1098,7 @@
                                 <h3>Read Big, Write Small: Asymmetric Tokenization for Efficient Language Models</h3>
                                 <p class="authors"><strong>Qingyun Li</strong>, Luke Zettlemoyer</p>
                                 <p class="venue">
-                                    <span>alphaXiv 2026</span>
+                                    <span class="venue-name"><span class="venue-full">alphaXiv 2026</span><span class="venue-short">alphaXiv 2026</span></span>
                                     <span class="pub-pill">Preprint</span>
                                     <span class="pub-pill pub-pill-accent">New</span>
                                 </p>
@@ -1096,7 +1112,7 @@
                                 </h3>
                                 <p class="authors"><strong>Qingyun Li</strong>, Yunjin Li, Yunqi Li, and Ruoyun Li</p>
                                 <p class="venue">
-                                    <span>Conference on Neural Information Processing Systems (NeurIPS) 2026</span>
+                                    <span class="venue-name"><span class="venue-full">Conference on Neural Information Processing Systems (NeurIPS) 2026</span><span class="venue-short">NeurIPS 2026</span></span>
                                     <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster</span>
                                 </p>
                                 <div class="pub-abstract">
@@ -1114,7 +1130,7 @@
                                 </h3>
                                 <p class="authors"><strong>Qingyun Li</strong>, Ruoyun Li</p>
                                 <p class="venue">
-                                    <span>AACL-IJCNLP 2026</span>
+                                    <span class="venue-name"><span class="venue-full">AACL-IJCNLP 2026</span><span class="venue-short">AACL-IJCNLP 2026</span></span>
                                     <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Oral</span>
                                 </p>
                                 <div class="pub-abstract">
@@ -1132,7 +1148,7 @@
                                 </h3>
                                 <p class="authors"><strong>Qingyun Li</strong>, Ruoyun Li</p>
                                 <p class="venue">
-                                    <span>Conference on Language Modeling (COLM) 2026</span>
+                                    <span class="venue-name"><span class="venue-full">Conference on Language Modeling (COLM) 2026</span><span class="venue-short">COLM 2026</span></span>
                                     <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster (Top 2%)</span>
                                 </p>
                                 <div class="pub-abstract">
@@ -1149,7 +1165,7 @@
                                     </a>
                                 </h3>
                                 <p class="authors"><strong>Qingyun Li</strong>, Ruoyun Li, Yunqi Li</p>
-                                <p class="venue"><span>IEEE International Conference on Consumer Electronics (ICCE) 2025</span><span class="pub-pill">Oral</span></p>
+                                <p class="venue"><span class="venue-name"><span class="venue-full">IEEE International Conference on Consumer Electronics (ICCE) 2025</span><span class="venue-short">IEEE ICCE 2025</span></span><span class="pub-pill">Oral</span></p>
                                 <div class="pub-abstract">
                                     <div class="pub-abstract-inner">
                                         <p>Digital photography has become ubiquitous in daily life, driven by the widespread use of smartphones. However, capturing the desired moment remains a challenge, particularly in scenarios involving rapid or fleeting motion. To address this, the previous approach introduced a method that enables cameras to autonomously plan and capture optimal moments with minimal user interaction. The approach utilizes voice or text input to describe the user's intended photographic outcome, continuously evaluating the similarity between the provided description and the live preview image in a shared vector space. The preview image with the highest similarity score is automatically selected and captured as the optimal shot. Despite the effectiveness of this method, accuracy may be affected by various distracting factors in the scene. In this paper, we propose an enhanced algorithm that significantly improves accuracy by incorporating a dynamic sliding window to compare a continuous sequence of frames against the textual description, rather than individual frames. Experimental results demonstrate that the enhanced approach provides more robust accuracy, particularly in challenging scenes with various distractions.</p>
@@ -1164,7 +1180,7 @@
                                     </a>
                                 </h3>
                                 <p class="authors">Zhiyun Li, Ruoyun Li, <strong>Qingyun Li</strong></p>
-                                <p class="venue">IEEE International Conference on Consumer Electronics (ICCE) 2024</p>
+                                <p class="venue"><span class="venue-name"><span class="venue-full">IEEE International Conference on Consumer Electronics (ICCE) 2024</span><span class="venue-short">IEEE ICCE 2024</span></span></p>
                                 <div class="pub-abstract">
                                     <div class="pub-abstract-inner">
                                         <p>The conventional practice of photography demands a considerable degree of patience and attentiveness, often requiring swift action to seize the perfect moment. In response to these challenges, our approach enables cameras to autonomously plan and capture the desired moments, significantly reducing the need for human intervention. The proposed technique utilizes voice or text descriptions to convey the user’s desired photographic outcome. These descriptions are transformed into encoded vectors, which serve as the foundation for the camera’s decision-making process. The camera continuously evaluates the similarity between the provided description and the ongoing preview image sequence, thereby facilitating the anticipation of the ideal photographic moment. Once the desired moment aligns with the description and occurs within the preview sequence, our system automatically captures the optimal shot with minimal human interaction.</p>
@@ -1298,7 +1314,7 @@
                                             <span class="pub-pill pub-pill-advisor">advised by Luke Zettlemoyer</span>
                                         </p>
                                         <p class="venue">
-                                            <span>International Conference on Learning Representations (ICLR) 2027</span>
+                                            <span class="venue-name"><span class="venue-full">International Conference on Learning Representations (ICLR) 2027</span><span class="venue-short">ICLR 2027</span></span>
                                             <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster</span>
                                             <span class="pub-pill pub-pill-accent">New</span>
                                         </p>
@@ -1313,7 +1329,7 @@
                                         <h3>Read Big, Write Small: Asymmetric Tokenization for Efficient Language Models</h3>
                                         <p class="authors"><strong>Qingyun Li</strong>, Luke Zettlemoyer</p>
                                         <p class="venue">
-                                            <span>alphaXiv 2026</span>
+                                            <span class="venue-name"><span class="venue-full">alphaXiv 2026</span><span class="venue-short">alphaXiv 2026</span></span>
                                             <span class="pub-pill">Preprint</span>
                                             <span class="pub-pill pub-pill-accent">New</span>
                                         </p>
@@ -1327,7 +1343,7 @@
                                         </h3>
                                         <p class="authors"><strong>Qingyun Li</strong>, Yunjin Li, Yunqi Li, and Ruoyun Li</p>
                                         <p class="venue">
-                                            <span>Conference on Neural Information Processing Systems (NeurIPS) 2026</span>
+                                            <span class="venue-name"><span class="venue-full">Conference on Neural Information Processing Systems (NeurIPS) 2026</span><span class="venue-short">NeurIPS 2026</span></span>
                                             <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster</span>
                                         </p>
                                         <div class="pub-abstract">
@@ -1352,7 +1368,7 @@
                                         </h3>
                                         <p class="authors"><strong>Qingyun Li</strong>, Ruoyun Li</p>
                                         <p class="venue">
-                                            <span>AACL-IJCNLP 2026</span>
+                                            <span class="venue-name"><span class="venue-full">AACL-IJCNLP 2026</span><span class="venue-short">AACL-IJCNLP 2026</span></span>
                                             <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Oral</span>
                                         </p>
                                         <div class="pub-abstract">
@@ -1370,7 +1386,7 @@
                                         </h3>
                                         <p class="authors"><strong>Qingyun Li</strong>, Ruoyun Li</p>
                                         <p class="venue">
-                                            <span>Conference on Language Modeling (COLM) 2026</span>
+                                            <span class="venue-name"><span class="venue-full">Conference on Language Modeling (COLM) 2026</span><span class="venue-short">COLM 2026</span></span>
                                             <span class="pub-pill">Main track<span class="pub-pill-separator" aria-hidden="true">&bull;</span>Poster (Top 2%)</span>
                                         </p>
                                         <div class="pub-abstract">
@@ -1404,7 +1420,7 @@
                                             </a>
                                         </h3>
                                         <p class="authors"><strong>Qingyun Li</strong>, Ruoyun Li, Yunqi Li</p>
-                                        <p class="venue"><span>IEEE International Conference on Consumer Electronics (ICCE) 2025</span><span class="pub-pill">Oral</span></p>
+                                        <p class="venue"><span class="venue-name"><span class="venue-full">IEEE International Conference on Consumer Electronics (ICCE) 2025</span><span class="venue-short">IEEE ICCE 2025</span></span><span class="pub-pill">Oral</span></p>
                                         <div class="pub-abstract">
                                             <div class="pub-abstract-inner">
                                                 <p>Digital photography has become ubiquitous in daily life, driven by the widespread use of smartphones. However, capturing the desired moment remains a challenge, particularly in scenarios involving rapid or fleeting motion. To address this, the previous approach introduced a method that enables cameras to autonomously plan and capture optimal moments with minimal user interaction. The approach utilizes voice or text input to describe the user's intended photographic outcome, continuously evaluating the similarity between the provided description and the live preview image in a shared vector space. The preview image with the highest similarity score is automatically selected and captured as the optimal shot. Despite the effectiveness of this method, accuracy may be affected by various distracting factors in the scene. In this paper, we propose an enhanced algorithm that significantly improves accuracy by incorporating a dynamic sliding window to compare a continuous sequence of frames against the textual description, rather than individual frames. Experimental results demonstrate that the enhanced approach provides more robust accuracy, particularly in challenging scenes with various distractions.</p>
@@ -1459,7 +1475,7 @@
                                         </a>
                                     </h3>
                                     <p class="authors">Zhiyun Li, Ruoyun Li, <strong>Qingyun Li</strong></p>
-                                    <p class="venue">IEEE International Conference on Consumer Electronics (ICCE) 2024</p>
+                                    <p class="venue"><span class="venue-name"><span class="venue-full">IEEE International Conference on Consumer Electronics (ICCE) 2024</span><span class="venue-short">IEEE ICCE 2024</span></span></p>
                                     <div class="pub-abstract">
                                         <div class="pub-abstract-inner">
                                             <p>The conventional practice of photography demands a considerable degree of patience and attentiveness, often requiring swift action to seize the perfect moment. In response to these challenges, our approach enables cameras to autonomously plan and capture the desired moments, significantly reducing the need for human intervention. The proposed technique utilizes voice or text descriptions to convey the user’s desired photographic outcome. These descriptions are transformed into encoded vectors, which serve as the foundation for the camera’s decision-making process. The camera continuously evaluates the similarity between the provided description and the ongoing preview image sequence, thereby facilitating the anticipation of the ideal photographic moment. Once the desired moment aligns with the description and occurs within the preview sequence, our system automatically captures the optimal shot with minimal human interaction.</p>
